@@ -94,6 +94,12 @@
       </activity>
 
         <activity
+                android:name=".applock.LockActivity"
+                android:exported="false"
+                android:theme="@style/DpcLoginTheme"
+                android:windowSoftInputMode="adjustResize|stateVisible"/>
+
+        <activity
                 android:name=".SetupManagementActivity"
                 android:theme="@style/SudThemeGlifV3.Light"
                 android:label="@string/setup_app_name"

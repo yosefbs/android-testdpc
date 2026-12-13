@@ -20,6 +20,7 @@ import android.Manifest;
 import android.R.id;
 import android.app.Fragment;
 import android.app.FragmentManager;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Build;
@@ -29,6 +30,7 @@ import android.view.MenuItem;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import com.afwsamples.testdpc.applock.AppLockGate;
 import com.afwsamples.testdpc.common.DumpableActivity;
 import com.afwsamples.testdpc.common.OnBackPressedHandler;
 import com.afwsamples.testdpc.policy.PolicyManagementFragment;
@@ -51,10 +53,12 @@ public class PolicyManagementActivity extends DumpableActivity
   private static final String LOCK_MODE_ACTION_STOP = "stop";
 
   private boolean mLockTaskMode;
+  private AppLockGate mLockGate;
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    mLockGate = new AppLockGate(this);
     setContentView(R.layout.activity_main);
     if (savedInstanceState == null) {
       getFragmentManager()
@@ -83,6 +87,10 @@ public class PolicyManagementActivity extends DumpableActivity
           .commit();
     } else if (itemId == id.home) {
       getFragmentManager().popBackStack();
+    } else if (itemId == R.id.action_lock_app) {
+      mLockGate.lockNow();
+    } else if (itemId == R.id.action_change_app_password) {
+      mLockGate.changePassword();
     }
     return false;
   }
@@ -90,6 +98,9 @@ public class PolicyManagementActivity extends DumpableActivity
   @Override
   protected void onResume() {
     super.onResume();
+    if (!mLockGate.onResume()) {
+      return;
+    }
 
     String lockModeCommand = getIntent().getStringExtra(CMD_LOCK_TASK_MODE);
     if (lockModeCommand != null) {
@@ -97,6 +108,14 @@ public class PolicyManagementActivity extends DumpableActivity
     }
 
     askNotificationPermission();
+  }
+
+  @Override
+  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    if (mLockGate.onActivityResult(requestCode, resultCode)) {
+      return;
+    }
+    super.onActivityResult(requestCode, resultCode, data);
   }
 
   @Override

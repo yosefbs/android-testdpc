@@ -1321,4 +1321,22 @@
     <string name="credential_manager_policy_applied_toast">Policy has been applied</string>
     <string name="credential_manager_policy_title">Enter package name of Credential Provider</string>
 
+    <!-- App lock (self password protection) -->
+    <string name="app_lock_setup_title">Protect TestDPC</string>
+    <string name="app_lock_setup_message">Create a password. You will need it every time you open this app.</string>
+    <string name="app_lock_unlock_title">TestDPC is locked</string>
+    <string name="app_lock_unlock_message">Enter the app password to continue.</string>
+    <string name="app_lock_change_title">Change app password</string>
+    <string name="app_lock_hint_current">Current password</string>
+    <string name="app_lock_hint_new">New password</string>
+    <string name="app_lock_hint_confirm">Confirm password</string>
+    <string name="app_lock_save">Save</string>
+    <string name="app_lock_unlock">Unlock</string>
+    <string name="app_lock_too_short">Password must be at least %1$d characters.</string>
+    <string name="app_lock_mismatch">Passwords don\'t match.</string>
+    <string name="app_lock_wrong">Wrong password.</string>
+    <string name="app_lock_locked_out">Too many attempts. Try again in %1$d seconds.</string>
+    <string name="menu_change_app_password">Change app password</string>
+    <string name="menu_lock_app">Lock app</string>
+
 </resources>

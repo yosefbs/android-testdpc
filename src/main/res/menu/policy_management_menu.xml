@@ -7,4 +7,12 @@
             android:icon="@drawable/ic_search"
             android:title="@string/menu_search_title"
             android:showAsAction="ifRoom"/>
+    <item
+            android:id="@+id/action_lock_app"
+            android:title="@string/menu_lock_app"
+            android:showAsAction="never"/>
+    <item
+            android:id="@+id/action_change_app_password"
+            android:title="@string/menu_change_app_password"
+            android:showAsAction="never"/>
 </menu>
